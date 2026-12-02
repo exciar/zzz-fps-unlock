@@ -59,13 +59,46 @@ Results were measured from SurfaceFlinger frame statistics.
 
 ## Game updates
 
-Google Play can't update the patched app, because it's signed with a different key.
+Google Play can't update the patched app, because it's signed with a different key. `update.py` does a whole update in one command.
 
-1. Get the new version's official split APKs, either pulled from another device or from a mirror that keeps Google's signature. The signer check rejects anything else.
-2. Run `build` again with the **same** keystore.
-3. Run `adb install-multiple -r ...`. The app updates in place and keeps your data.
+**One-time setup:** copy `update-config.example.json` to `update-config.json` and fill in:
+- the paths to `adb`, `java` and the build-tools folder
+- the keystore and password file you used for the first install
+- optionally, your phone's ADB `serial`
 
-If the build reports that the setter wasn't found, Unity's code changed and the pattern in `zzz_fps_patcher.py` needs updating.
+**Every update:** connect the phone, unlock it and run:
+
+```bash
+python update.py
+```
+
+On Windows you can double-click `Update.cmd` instead.
+
+The script:
+
+1. Checks that the installed game is signed with your saved key and reads its version.
+2. Downloads the latest official bundle (XAPK from APKPure). Download hosts are not trusted on their own: every APK inside must carry the official ZZZ certificate.
+3. Refuses a bundle that is older than or the same as the installed version.
+4. Patches and re-signs with your key. A build of the same bundle prepared earlier is reused.
+5. Installs it over the game with `adb install-multiple -r`. On Xiaomi phones, tap **Install** on the USB prompt.
+6. Checks that the app ID and first-install time are unchanged, so your data was kept.
+7. Opens the game so it can download the new content.
+
+It never uninstalls or clears the game. If anything fails, the old version stays installed.
+
+| Option | What it does |
+| --- | --- |
+| `--source FILE` | Use an official `.xapk`/`.apkm`/`.apks` bundle, APK or folder you downloaded yourself. You can also drag the file onto `Update.cmd`. |
+| `--check` | Only check the phone, the installed version and the key. |
+| `--prepare-only` | Build and verify without touching the phone. |
+| `--download-only` | Only download the latest bundle. |
+| `--no-launch` | Leave the game closed afterwards. |
+
+`pre_install_shell` in the config runs `adb shell` commands just before installing, for example to stop a helper that depends on the old build.
+
+**Doing it by hand:** get the new official split APKs, run `build` again with the **same** keystore, then run `adb install-multiple -r ...`.
+
+If the build reports that the setter wasn't found, Unity's code changed and the pattern in `zzz_fps_patcher.py` needs updating. Nothing is installed in that case.
 
 ## Check the frame rate
 

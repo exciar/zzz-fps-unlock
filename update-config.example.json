@@ -1,0 +1,11 @@
+{
+  "adb": "C:\\platform-tools\\adb.exe",
+  "java": "C:\\Program Files\\Android\\Android Studio\\jbr\\bin\\java.exe",
+  "build_tools": "C:\\Users\\you\\AppData\\Local\\Android\\Sdk\\build-tools\\36.0.0",
+  "keystore": "my-game.p12",
+  "password_file": "my-game.password",
+  "alias": "fps-lab",
+  "fps": 120,
+  "serial": null,
+  "pre_install_shell": []
+}

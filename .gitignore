@@ -10,3 +10,5 @@
 *password*
 out/
 __pycache__/
+update-config.json
+updates/
