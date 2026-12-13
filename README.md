@@ -1,5 +1,7 @@
 # zzz-fps-patcher
 
+## THIS HAS CURRENTLY STOPPED WORKING
+
 Zenless Zone Zero for Android caps the frame rate at 60 FPS. This rootless patcher changes Unity's `Application.targetFrameRate` setter in `libunity.so`. Any request of 60 FPS or more becomes 120 (or the value of `--fps`). Lower requests, such as the 30 FPS loading screens, are left alone. It then re-signs the full split-APK set with your own key.
 
 The setter is found by its instruction pattern, not by a fixed address, so new game versions usually work without changes. If the pattern isn't found exactly once, the patcher stops without writing anything.
